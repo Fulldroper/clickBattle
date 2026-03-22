@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ClickBattle</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Unbounded:wght@600;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="brand">
+        <div class="logo">ClickBattle</div>
+        <div id="tagline" class="tag">A/D speed duel over P2P</div>
+        <div class="brand-actions">
+          <select id="lang-select" class="lang-select" aria-label="Language">
+            <option value="en">EN</option>
+            <option value="uk">UA</option>
+          </select>
+          <button id="btn-theme" class="btn ghost small" type="button">Dark mode</button>
+        </div>
+      </header>
+
+      <section id="screen-menu" class="screen is-active">
+        <div class="card hero">
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <div id="hero-pill" class="hero-pill">2v2 speed duel</div>
+              <h1 id="hero-title">Fast fingers. Real opponents.</h1>
+              <p id="hero-desc">
+                Create a lobby and share the link. Or join with a code. First to pull the
+                balance wins.
+              </p>
+              <div class="actions">
+                <div class="action-block">
+                  <button id="btn-create" class="btn primary">Create lobby</button>
+                  <div id="hint-create" class="hint">Host a room and share the link</div>
+                </div>
+                <div class="join">
+                  <input id="join-input" type="text" placeholder="Room id" />
+                  <button id="btn-join" class="btn ghost">Join</button>
+                  <div id="hint-join" class="hint">Paste code from your friend</div>
+                </div>
+              </div>
+              <div id="fine-menu" class="fine">No installs. Works on desktop and mobile.</div>
+            </div>
+            <div class="hero-preview">
+              <div class="preview-card">
+                <div class="preview-head">
+                  <span>Live tug</span>
+                  <span class="dot">●</span>
+                </div>
+                <div class="preview-bar">
+                  <span class="preview-fill"></span>
+                  <span class="preview-knot"></span>
+                </div>
+                <div class="preview-stats">
+                  <div>
+                    <div class="label">Team A</div>
+                    <div class="stat">CPS 6.4</div>
+                  </div>
+                  <div>
+                    <div class="label">Team B</div>
+                    <div class="stat">CPS 5.9</div>
+                  </div>
+                </div>
+              </div>
+              <div class="hero-cards">
+                <div class="mini-card">
+                  <div class="label">Keys</div>
+                  <div class="stat">A · D</div>
+                </div>
+                <div class="mini-card">
+                  <div class="label">Mode</div>
+                  <div class="stat">2v2 or 1v1</div>
+                </div>
+                <div class="mini-card">
+                  <div class="label">Network</div>
+                  <div class="stat">WebRTC</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="screen-lobby" class="screen">
+        <div class="card">
+          <h2 id="lobby-title">Lobby</h2>
+          <div class="lobby-grid">
+            <div>
+              <div id="label-nickname" class="label">Your nickname</div>
+              <div class="copy-row">
+                <input id="nickname" type="text" placeholder="Player name" maxlength="18" />
+                <button id="btn-save-nick" class="btn ghost">Save</button>
+              </div>
+              <div id="hint-nickname" class="hint">Visible to everyone in the lobby</div>
+            </div>
+            <div>
+              <div id="label-share" class="label">Share link</div>
+              <div class="copy-row">
+                <input id="share-link" type="text" readonly />
+                <button id="btn-copy" class="btn ghost icon-btn" aria-label="Copy">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M3 16C2.73478 16 2.48043 15.8946 2.29289 15.7071C2.10536 15.5196 2 15.2652 2 15V10C2 7.87827 2.84285 5.84344 4.34315 4.34315C5.84344 2.84285 7.87827 2 10 2H15C15.2652 2 15.5196 2.10536 15.7071 2.29289C15.8946 2.48043 16 2.73478 16 3V3.5C16 3.63261 15.9473 3.75979 15.8536 3.85355C15.7598 3.94732 15.6326 4 15.5 4H10C8.4087 4 6.88258 4.63214 5.75736 5.75736C4.63214 6.88258 4 8.4087 4 10V15.5C4 15.6326 3.94732 15.7598 3.85355 15.8536C3.75979 15.9473 3.63261 16 3.5 16H3Z" fill="currentColor"/>
+                    <path d="M6 18C6 19.0609 6.42143 20.0783 7.17157 20.8284C7.92172 21.5786 8.93913 22 10 22H18C19.0609 22 20.0783 21.5786 20.8284 20.8284C21.5786 20.0783 22 19.0609 22 18V14H19C17.6739 14 16.4021 13.4732 15.4645 12.5355C14.5268 11.5979 14 10.3261 14 9V6H10C8.93913 6 7.92172 6.42143 7.17157 7.17157C6.42143 7.92172 6 8.93913 6 10V18Z" fill="currentColor"/>
+                    <path d="M21.73 12C21.5841 11.6732 21.3809 11.3752 21.13 11.12L16.88 6.88C16.6256 6.62555 16.3275 6.41892 16 6.27V9C16 9.39397 16.0776 9.78408 16.2284 10.1481C16.3791 10.512 16.6001 10.8427 16.8787 11.1213C17.1573 11.3999 17.488 11.6209 17.8519 11.7716C18.2159 11.9224 18.606 12 19 12H21.73Z" fill="currentColor"/>
+                  </svg>
+                </button>
+              </div>
+              <div id="hint-share" class="hint">Send this link to your opponent</div>
+            </div>
+            <div>
+              <div id="label-connection" class="label">Connection</div>
+              <div id="conn-status" class="status">Waiting for peer...</div>
+              <div id="peer-id" class="meta"></div>
+              <div id="hint-connection" class="hint">Both players must be connected</div>
+            </div>
+          </div>
+
+          <div class="team-grid">
+            <div class="team-card" data-team="A">
+              <div class="team-header">
+                <h3 id="team-a-title">Team A</h3>
+                <div id="team-a-count" class="team-count">0/2</div>
+              </div>
+              <div class="team-color">
+                <input id="team-a-color" type="color" value="#ff8a00" />
+                <span id="team-color-hint-a" class="hint">Leader sets team color</span>
+              </div>
+              <div id="team-a-players" class="team-players"></div>
+              <button id="btn-join-a" class="btn ghost">Join Team A</button>
+            </div>
+
+            <div class="team-card" data-team="B">
+              <div class="team-header">
+                <h3 id="team-b-title">Team B</h3>
+                <div id="team-b-count" class="team-count">0/2</div>
+              </div>
+              <div class="team-color">
+                <input id="team-b-color" type="color" value="#4aa3ff" />
+                <span id="team-color-hint-b" class="hint">Leader sets team color</span>
+              </div>
+              <div id="team-b-players" class="team-players"></div>
+              <button id="btn-join-b" class="btn ghost">Join Team B</button>
+            </div>
+
+            <div class="team-card spectators">
+              <div class="team-header">
+                <h3 id="spectators-title">Spectators</h3>
+                <div id="spectator-count" class="team-count">0</div>
+              </div>
+              <div id="spectator-list" class="spectator-list"></div>
+              <button id="btn-spectate" class="btn ghost">Spectate</button>
+            </div>
+          </div>
+          <div class="actions">
+            <button id="btn-ready" class="btn primary" disabled>Start</button>
+            <button id="btn-back" class="btn ghost">Back</button>
+          </div>
+          <div id="toast" class="toast" role="status" aria-live="polite"></div>
+          <div id="fine-lobby" class="fine">Ready up when both teams have 2 players.</div>
+        </div>
+      </section>
+
+      <section id="screen-game" class="screen">
+        <div class="hud">
+          <div class="panel">
+            <div id="label-next" class="label">Next key</div>
+            <div id="next-key" class="next">A</div>
+          </div>
+          <div class="panel">
+            <div id="label-streak" class="label">Streak</div>
+            <div id="streak" class="stat">0</div>
+          </div>
+          <div class="panel">
+            <div id="label-cps" class="label">CPS</div>
+            <div id="cps" class="stat">0</div>
+          </div>
+          <!-- <div class="panel">
+            <div class="label">Teams</div>
+            <div class="team-scores">
+              <div class="team-score team-a-text">Team A <span id="team-a-score">0</span></div>
+              <div class="team-score team-b-text">Team B <span id="team-b-score">0</span></div>
+            </div>
+          </div> -->
+          <div class="panel">
+            <div id="label-your-team" class="label">Your team</div>
+            <div id="team-label" class="stat muted">--</div>
+          </div>
+        </div>
+
+        <div class="balance-wrap">
+          <div class="balance-track">
+            <div class="balance-lane"></div>
+            <div id="balance-core" class="balance-core"></div>
+            <div id="balance-knot" class="balance-knot"></div>
+            <div class="marker"></div>
+          </div>
+          <div class="balance-labels">
+            <span id="balance-team-b" class="team-b-text">Team B</span>
+            <span id="balance-team-a" class="team-a-text">Team A</span>
+          </div>
+          <div id="hint-balance" class="hint center">
+            Pull the bar to your side by pressing A/D fast
+          </div>
+        </div>
+
+        <div class="roster">
+          <div class="roster-team team-a">
+            <div class="label team-label">
+              <span id="roster-team-a">Team A</span>
+              <div class="team-score team-a-text"><span id="team-a-score">0</span> <span id="clicks-a">clicks</span></div>
+            </div>
+            <div id="team-a-roster" class="roster-list"></div>
+          </div>
+          <div class="roster-team team-b">
+            <div class="label team-label">
+              <span id="roster-team-b">Team B</span>
+              <div class="team-score team-b-text"><span id="team-b-score">0</span> <span id="clicks-b">clicks</span></div>
+            </div>
+            <div id="team-b-roster" class="roster-list"></div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button id="btn-a" class="btn key">A</button>
+          <button id="btn-d" class="btn key">D</button>
+        </div>
+
+        <div id="game-help" class="game-help">
+          Press the glowing key in order: A then D, repeat. Wrong key resets your
+          streak.
+        </div>
+
+        <div id="feedback" class="feedback">&nbsp;</div>
+      </section>
+
+      <section id="screen-result" class="screen">
+        <div class="card hero">
+          <h2 id="result-title">You win!</h2>
+          <p id="result-detail"></p>
+          <div class="actions">
+            <button id="btn-rematch" class="btn primary">Rematch</button>
+            <button id="btn-exit" class="btn ghost">Exit</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
